@@ -189,7 +189,7 @@ export default function App() {
 
     result.sort((a, b) => {
       if (sortBy === "size") return (b.size || 0) - (a.size || 0);
-      if (sortBy === "modified") return new Date(b.modifiedAt || 0) - new Date(a.modifiedAt || 0);
+      if (sortBy === "modified" || (activeNav === "recent" && sortBy === "name")) return new Date(b.modifiedAt || 0) - new Date(a.modifiedAt || 0);
       if (a.type !== b.type) return a.type === "folder" ? -1 : 1;
       return a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
     });
