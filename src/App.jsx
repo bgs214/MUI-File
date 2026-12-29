@@ -349,7 +349,7 @@ export default function App() {
       while (changed) {
         changed = false;
         for (const entry of entries) {
-          if (entry.type === "folder" && entry.parentId && ids.has(entry.parentId) && !ids.has(entry.id)) {
+          if (entry.parentId && ids.has(entry.parentId) && !ids.has(entry.id)) {
             ids.add(entry.id);
             changed = true;
           }
